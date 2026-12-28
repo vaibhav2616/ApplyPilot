@@ -1,0 +1,116 @@
+# ==============================================================================
+# Candidate Canonical Profile (Single Source of Truth)
+# Replace all placeholder values with your real facts before running live mode.
+# The auto-applier and outreach generator are strictly grounded to these values.
+# ==============================================================================
+
+personal:
+  full_name: "Your Full Name"
+  first_name: "Your"
+  last_name: "Name"
+  email: "you@example.com"
+  phone: "+91-9000000000"
+  city: "Bengaluru"
+  state: "Karnataka"
+  country: "India"
+  current_location: "Bengaluru, India"
+  headline: "Software Engineer | Backend, Distributed Systems & Applied AI"
+
+links:
+  linkedin: "https://www.linkedin.com/in/your-handle"
+  github: "https://github.com/your-handle"
+  portfolio: "https://your-portfolio.example.com"
+  leetcode: "https://leetcode.com/u/your-handle"
+  twitter: ""
+
+education:
+  degree: "B.Tech in Computer Science and Engineering"
+  institution: "Your University Name"
+  graduation_year: 2024
+  cgpa: "8.6 / 10.0"
+  cgpa_numeric: 8.6
+  cgpa_scale: 10.0
+
+experience:
+  total_yoe: 1.5
+  current_title: "Software Development Engineer"
+  current_company: "Current Company Pvt Ltd"
+  notice_period_days: 30
+  notice_period_text: "30 days (negotiable)"
+  serving_notice_period: false
+  immediate_joiner: false
+  current_ctc_lpa: 12.0
+  expected_ctc_lpa: 18.0
+  currency: "INR"
+  current_ctc_formatted: "12 LPA"
+  expected_ctc_formatted: "18 LPA"
+
+preferences:
+  preferred_locations:
+    - "Bengaluru"
+    - "Hyderabad"
+    - "Pune"
+    - "Delhi NCR"
+    - "Remote"
+  open_to_remote: true
+  open_to_hybrid: true
+  open_to_onsite: true
+  open_to_relocation: true
+  willing_to_relocate_text: "Yes, open to relocating for strong engineering teams."
+
+work_authorization:
+  country_of_citizenship: "India"
+  authorized_countries:
+    - "India"
+  authorized_to_work_text: "Yes, authorized to work in India without restrictions."
+  requires_visa_sponsorship: false
+  visa_sponsorship_text: "No sponsorship required for India roles; open to sponsored international roles."
+
+# Canonical Q&A bank matched against application screening questions.
+# Each entry uses case-insensitive keyword/regex matching against question labels.
+qa_bank:
+  - id: "notice_period"
+    patterns:
+      - "notice period"
+      - "how soon can you join"
+      - "earliest start date"
+      - "availability to join"
+    answer: "My official notice period is 30 days, and I can work with the team on an earlier release if required."
+
+  - id: "expected_compensation"
+    patterns:
+      - "expected ctc"
+      - "expected salary"
+      - "salary expectation"
+      - "desired compensation"
+    answer: "18 LPA (open to discussing total compensation aligned with the role scope and impact)."
+
+  - id: "current_compensation"
+    patterns:
+      - "current ctc"
+      - "current salary"
+      - "present compensation"
+    answer: "12 LPA"
+
+  - id: "relocation"
+    patterns:
+      - "relocate"
+      - "relocation"
+      - "comfortable working from"
+      - "hybrid"
+    answer: "Yes, I am open to hybrid/onsite work and willing to relocate to the role's primary hub."
+
+  - id: "work_auth"
+    patterns:
+      - "legally authorized"
+      - "work authorization"
+      - "require sponsorship"
+      - "visa sponsorship"
+    answer: "I am authorized to work in India without requiring visa sponsorship."
+
+  - id: "why_this_company"
+    patterns:
+      - "why do you want to join"
+      - "why are you interested"
+      - "what excites you about"
+    answer: "I am drawn to {company}'s engineering problems around {role_focus} and believe my experience building production systems using {matched_skills} aligns directly with the {role_title} scope."

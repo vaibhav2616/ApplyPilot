@@ -1,0 +1,143 @@
+# ==============================================================================
+# Job Discovery Sources Configuration
+# Toggle sources on/off, define Chrome tab URL patterns, optional board URLs,
+# per-platform daily caps, and search filters. No URLs are hardcoded in Python.
+# ==============================================================================
+
+discovery:
+  read_open_chrome_tabs: true
+  navigate_configured_urls: false
+  max_pages_per_source_per_run: 10
+  page_load_timeout_ms: 25000
+
+sources:
+  - name: "greenhouse"
+    enabled: true
+    portal_type: "greenhouse"
+    daily_scrape_cap: 40
+    daily_apply_cap: 10
+    url_patterns:
+      - "boards.greenhouse.io/"
+      - "job-boards.greenhouse.io/"
+    board_urls: []
+    search_filters:
+      keywords: ["software engineer", "backend", "ai engineer", "full stack"]
+      locations: ["Bengaluru", "Remote", "India"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "lever"
+    enabled: true
+    portal_type: "lever"
+    daily_scrape_cap: 40
+    daily_apply_cap: 10
+    url_patterns:
+      - "jobs.lever.co/"
+    board_urls: []
+    search_filters:
+      keywords: ["software engineer", "backend", "ml engineer", "full stack"]
+      locations: ["Bengaluru", "Remote", "India"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "ashby"
+    enabled: true
+    portal_type: "ashby"
+    daily_scrape_cap: 30
+    daily_apply_cap: 8
+    url_patterns:
+      - "jobs.ashbyhq.com/"
+    board_urls: []
+    search_filters:
+      keywords: ["software engineer", "backend", "ai", "full stack"]
+      locations: ["Remote", "India", "Bengaluru"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "workday"
+    enabled: true
+    portal_type: "workday"
+    daily_scrape_cap: 20
+    daily_apply_cap: 4
+    url_patterns:
+      - "myworkdayjobs.com/"
+    board_urls: []
+    search_filters:
+      keywords: ["software engineer", "sde", "backend"]
+      locations: ["India", "Bengaluru", "Hyderabad"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "linkedin"
+    enabled: true
+    portal_type: "linkedin"
+    daily_scrape_cap: 25
+    daily_apply_cap: 5
+    url_patterns:
+      - "linkedin.com/jobs/"
+    board_urls: []
+    search_filters:
+      keywords: ["Backend Engineer", "AI Engineer", "Software Engineer"]
+      locations: ["Bengaluru", "India"]
+      remote_only: false
+      posted_within_days: 7
+
+  - name: "naukri"
+    enabled: true
+    portal_type: "naukri"
+    daily_scrape_cap: 30
+    daily_apply_cap: 6
+    url_patterns:
+      - "naukri.com/job-listings"
+      - "naukri.com/"
+    board_urls: []
+    search_filters:
+      keywords: ["Python Backend", "FastAPI", "AI Engineer", "SDE"]
+      locations: ["Bengaluru", "Hyderabad", "Pune"]
+      remote_only: false
+      posted_within_days: 7
+
+  - name: "wellfound"
+    enabled: true
+    portal_type: "wellfound"
+    daily_scrape_cap: 25
+    daily_apply_cap: 6
+    url_patterns:
+      - "wellfound.com/jobs"
+      - "wellfound.com/l/"
+    board_urls: []
+    search_filters:
+      keywords: ["Backend Engineer", "Founding Engineer", "AI Engineer"]
+      locations: ["India", "Remote", "Bengaluru"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "instahyre"
+    enabled: true
+    portal_type: "instahyre"
+    daily_scrape_cap: 20
+    daily_apply_cap: 5
+    url_patterns:
+      - "instahyre.com/job-"
+      - "instahyre.com/candidate/opportunities"
+    board_urls: []
+    search_filters:
+      keywords: ["Software Engineer", "Backend", "Python"]
+      locations: ["Bengaluru", "Hyderabad", "Remote"]
+      remote_only: false
+      posted_within_days: 14
+
+  - name: "cutshort"
+    enabled: true
+    portal_type: "cutshort"
+    daily_scrape_cap: 20
+    daily_apply_cap: 5
+    url_patterns:
+      - "cutshort.io/job/"
+      - "cutshort.io/jobs"
+    board_urls: []
+    search_filters:
+      keywords: ["Software Engineer", "Backend", "Full Stack", "AI"]
+      locations: ["Bengaluru", "Remote", "India"]
+      remote_only: false
+      posted_within_days: 14

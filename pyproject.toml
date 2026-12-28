@@ -1,0 +1,58 @@
+[project]
+name = "job-outreach-engine"
+version = "0.1.0"
+description = "Local-first, config-driven Job Application & Anti-Ban Cold Outreach Engine for Windows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiosqlite>=0.20.0",
+    "aiosmtplib>=3.0.1",
+    "beautifulsoup4>=4.12.3",
+    "dnspython>=2.6.1",
+    "email-validator>=2.1.1",
+    "fastapi>=0.111.0",
+    "google-api-python-client>=2.130.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.0",
+    "httpx>=0.27.0",
+    "jinja2>=3.1.4",
+    "pdfplumber>=0.11.0",
+    "playwright>=1.45.0",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.0",
+    "python-dotenv>=1.0.1",
+    "pyyaml>=6.0.1",
+    "rich>=13.7.1",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "typer>=0.12.3",
+    "tzdata>=2024.1",
+    "uvicorn[standard]>=0.30.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.7",
+]
+
+[project.scripts]
+job-engine = "job_engine.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/job_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["src"]

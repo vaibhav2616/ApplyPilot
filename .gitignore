@@ -1,0 +1,27 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local runtime state
+.env
+secrets/*
+!secrets/.gitkeep
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.json
+artifacts/screenshots/*
+!artifacts/screenshots/.gitkeep
+reports/*.md
+!reports/.gitkeep
+
+# Personal resumes (keep folder structure only)
+resumes/*.pdf
+!resumes/.gitkeep

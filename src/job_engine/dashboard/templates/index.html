@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job &amp; Outreach Engine — Local Console</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --panel-alt: #161f31;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+    .sub { color: var(--muted); font-size: 0.85rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    button {
+      background: var(--panel-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    button:hover { border-color: var(--accent); color: var(--accent); }
+    button.primary { background: #0ea5e9; border-color: #0ea5e9; color: #071019; font-weight: 600; }
+    button.danger { border-color: #7f1d1d; color: var(--red); }
+    main { max-width: 1280px; margin: 0 auto; padding: 20px 24px; }
+    .banner {
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid var(--red);
+      color: var(--red);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel-alt);
+    }
+    .badge.ok { color: var(--green); border-color: rgba(52, 211, 153, 0.35); }
+    .badge.warn { color: var(--amber); border-color: rgba(251, 191, 36, 0.35); }
+    .badge.bad { color: var(--red); border-color: rgba(248, 113, 113, 0.35); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
+    pre {
+      background: #070a10;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    .hidden { display: none; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Job Application &amp; Cold Outreach Engine</h1>
+      <div class="sub">
+        Candidate: {{ candidate_name }} | Outreach: <strong>{{ outreach_mode }}</strong> | Review Before Submit: <strong>{{ review_mode }}</strong>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="runDraftPipeline()">Run Pipeline (Draft)</button>
+      <button onclick="generateReport()">Generate Report</button>
+      <button onclick="refreshData()">Refresh</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="cb-banner" class="banner">
+      <span id="cb-reason">Bounce circuit breaker tripped.</span>
+      <button class="danger" onclick="resetCircuitBreaker()">Reset Circuit Breaker</button>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('queue', this)">Review &amp; Needs Human</button>
+      <button class="tab-btn" onclick="switchTab('jobs', this)">Jobs &amp; 4-Resume Match</button>
+      <button class="tab-btn" onclick="switchTab('outreach', this)">HR Contacts &amp; Outreach</button>
+      <button class="tab-btn" onclick="switchTab('report', this)">Daily Report</button>
+    </div>
+
+    <section id="tab-queue"></section>
+    <section id="tab-jobs" class="hidden"></section>
+    <section id="tab-outreach" class="hidden"></section>
+    <section id="tab-report" class="hidden">
+      <div class="card">
+        <div class="sub" id="report-path">Click "Generate Report" to create today's digest.</div>
+        <pre id="report-md">No report loaded yet.</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentTab = 'queue';
+
+    function switchTab(tab, btn) {
+      currentTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      ['queue', 'jobs', 'outreach', 'report'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+    }
+
+    function badgeClass(status) {
+      if (['MATCHED', 'APPLIED', 'SUBMITTED', 'VERIFIED', 'SENT', 'REPLIED', 'RESOLVED'].includes(status)) return 'ok';
+      if (['QUEUED_REVIEW', 'DRAFTED', 'QUEUED', 'MX_OK', 'REVIEW_REQUIRED'].includes(status)) return 'warn';
+      if (status.startsWith('SKIPPED_') || ['NEEDS_HUMAN', 'BOUNCED', 'QUARANTINED', 'CAPTCHA', 'LOGIN_REQUIRED', 'OTP_REQUIRED', 'PAUSED_CIRCUIT_BREAKER'].includes(status)) return 'bad';
+      return '';
+    }
+
+    async function refreshData() {
+      const res = await fetch('/api/overview');
+      const data = await res.json();
+      const k = data.kpis;
+
+      const banner = document.getElementById('cb-banner');
+      banner.style.display = k.outreach_paused ? 'flex' : 'none';
+      document.getElementById('cb-reason').textContent = k.pause_reason || 'Outreach paused by bounce circuit breaker.';
+
+      const kpiCards = [
+        ['Jobs Discovered', k.jobs_total],
+        ['Matched', k.matched],
+        ['Applied', k.applied],
+        ['Queued Review', k.queued_review],
+        ['Needs Human', k.needs_human],
+        ['Verified HRs', k.verified_hrs],
+        ['Emails Sent', k.emails_sent],
+        ['Bounce Rate', `${k.bounce_rate}%`],
+      ];
+      document.getElementById('kpis').innerHTML = kpiCards.map(([l, v]) => `
+        <div class="kpi"><div class="label">${l}</div><div class="val">${v}</div></div>
+      `).join('');
+
+      // Review Queue & Human Queue
+      const queuedApps = data.applications.filter(a => a.status === 'QUEUED_REVIEW');
+      const openHuman = data.human_queue.filter(h => h.status === 'OPEN');
+      document.getElementById('tab-queue').innerHTML = `
+        <div class="card">
+          <h3>Queued Applications (${queuedApps.length})</h3>
+          ${queuedApps.length === 0 ? '<p class="sub">No queued applications awaiting review.</p>' : queuedApps.map(a => `
+            <div class="card">
+              <strong>${a.role_title}</strong> @ ${a.company_name}
+              <span class="badge warn">${a.resume_id}</span>
+              <div class="sub">${a.human_reason}</div>
+              ${a.screenshot_url ? `<div><a href="${a.screenshot_url}" target="_blank">View Form Screenshot</a></div>` : ''}
+              <pre>${JSON.stringify(a.answers, null, 2)}</pre>
+              <div class="row-actions">
+                <button class="primary" onclick="approveApp(${a.id})">1-Click Approve &amp; Submit</button>
+                <button class="danger" onclick="rejectApp(${a.id})">Reject</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="card">
+          <h3>Manual Interventions / Blockers (${openHuman.length})</h3>
+          ${openHuman.length === 0 ? '<p class="sub">No open CAPTCHA/OTP/Login blockers.</p>' : openHuman.map(h => `
+            <div class="card">
+              <span class="badge bad">${h.blocker_type}</span> <strong>${h.source_name || h.entity_type}</strong>
+              <p>${h.reason}</p>
+              <div class="sub">${h.url ? `<a href="${h.url}" target="_blank">${h.url}</a>` : ''}</div>
+              ${h.screenshot_url ? `<div><a href="${h.screenshot_url}" target="_blank">View Blocker Screenshot</a></div>` : ''}
+              <div class="row-actions">
+                <button onclick="resolveHuman(${h.id})">Mark Resolved</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      // Jobs Table
+      document.getElementById('tab-jobs').innerHTML = `
+        <div class="card">
+          <table>
+            <thead><tr><th>Role</th><th>Company</th><th>Source</th><th>Best Resume</th><th>Score</th><th>Status</th><th>Rationale / Skip Reason</th></tr></thead>
+            <tbody>
+              ${data.jobs.map(j => `
+                <tr>
+                  <td><a href="${j.apply_url}" target="_blank">${j.role_title}</a><div class="sub">${j.location || ''}</div></td>
+                  <td>${j.company_name}<div class="sub">${j.company_domain}</div></td>
+                  <td>${j.source_name}</td>
+                  <td>${j.matched_resume_id || '-'}</td>
+                  <td>${j.fit_score !== null ? j.fit_score.toFixed(1) : '-'}</td>
+                  <td><span class="badge ${badgeClass(j.status)}">${j.status}</span></td>
+                  <td class="sub">${j.skip_reason || j.fit_rationale || ''}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      // Outreach
+      document.getElementById('tab-outreach').innerHTML = `
+        <div class="card">
+          <h3>HR Contacts (${data.contacts.length})</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Title</th><th>Email</th><th>Source</th><th>Verification</th><th>Active Thread</th></tr></thead>
+            <tbody>
+              ${data.contacts.map(c => `
+                <tr>
+                  <td>${c.full_name}</td>
+                  <td>${c.title}</td>
+                  <td>${c.email}</td>
+                  <td>${c.source}</td>
+                  <td><span class="badge ${badgeClass(c.verification_status)}">${c.verification_status}</span></td>
+                  <td>${c.is_active_thread ? 'Yes' : 'No'}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Outreach Emails (${data.emails.length})</h3>
+          ${data.emails.map(e => `
+            <div class="card">
+              <strong>${e.subject}</strong> -> <code>${e.recipient_email}</code>
+              <span class="badge ${badgeClass(e.status)}">${e.status}</span>
+              <span class="badge">Step ${e.sequence_step}</span>
+              <pre>${e.body_text}</pre>
+              ${e.status === 'DRAFTED' ? `<button class="primary" onclick="approveDraft(${e.id})">Send Approved Draft via Gmail</button>` : ''}
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    async function approveApp(id) {
+      const r = await fetch(`/api/applications/${id}/approve`, { method: 'POST' });
+      const data = await r.json();
+      if (!r.ok) alert(data.detail || 'Approval failed');
+      await refreshData();
+    }
+
+    async function rejectApp(id) {
+      await fetch(`/api/applications/${id}/reject`, { method: 'POST' });
+      await refreshData();
+    }
+
+    async function resolveHuman(id) {
+      await fetch(`/api/human-queue/${id}/resolve`, { method: 'POST' });
+      await refreshData();
+    }
+
+    async function approveDraft(id) {
+      const r = await fetch(`/api/outreach/${id}/approve-draft`, { method: 'POST' });
+      const data = await r.json();
+      if (!r.ok) alert(data.detail || 'Blocked by outreach guard');
+      await refreshData();
+    }
+
+    async function resetCircuitBreaker() {
+      await fetch('/api/outreach/reset-circuit-breaker', { method: 'POST' });
+      await refreshData();
+    }
+
+    async function generateReport() {
+      const r = await fetch('/api/report/generate', { method: 'POST' });
+      const data = await r.json();
+      document.getElementById('report-path').textContent = `Saved to: ${data.report_path}`;
+      document.getElementById('report-md').textContent = data.markdown;
+      switchTab('report');
+    }
+
+    async function runDraftPipeline() {
+      const r = await fetch('/api/pipeline/run-draft', { method: 'POST' });
+      const data = await r.json();
+      alert('Draft pipeline finished. Report: ' + data.report_path);
+      await refreshData();
+    }
+
+    refreshData();
+  </script>
+</body>
+</html>

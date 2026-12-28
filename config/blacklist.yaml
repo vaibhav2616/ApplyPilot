@@ -1,0 +1,13 @@
+# ==============================================================================
+# Company Blacklist (Checked BEFORE scoring or outreach)
+# Add company domains (preferred) or exact company names to exclude permanently.
+# ==============================================================================
+
+blacklisted_domains:
+  - "example-blocked-corp.com"
+
+blacklisted_names:
+  - "Example Blocked Corp"
+
+notes:
+  "example-blocked-corp.com": "Placeholder example entry — replace or remove as needed."

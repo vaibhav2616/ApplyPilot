@@ -1,0 +1,82 @@
+# ==============================================================================
+# Anti-Ban Gmail Outreach Configuration
+# Default mode is `draft_only` for safe human verification before switching to `auto_send`.
+# ==============================================================================
+
+sending:
+  # "draft_only" creates Gmail drafts (or local previews if OAuth not initialized).
+  # "auto_send" sends drip-paced plain-text emails through Gmail API within caps/window.
+  mode: "draft_only"
+  daily_cold_email_cap: 15
+  hourly_cap: 5
+  min_jitter_seconds: 240      # 4 minutes minimum between live sends
+  max_jitter_seconds: 720      # 12 minutes maximum between live sends
+  attach_resume_pdf: false     # Set true to attach matched PDF; false uses clean portfolio/resume link
+  include_portfolio_link: true
+
+active_window:
+  timezone: "Asia/Kolkata"
+  allowed_days:
+    - "Mon"
+    - "Tue"
+    - "Wed"
+    - "Thu"
+    - "Fri"
+  start_time: "09:30"
+  end_time: "18:30"
+
+followup:
+  enabled: true
+  max_followups: 1
+  wait_business_days: 4
+  cancel_on_reply: true
+  subject_prefix: "Re: "
+  template: |
+    Hi {first_name},
+
+    Following up briefly on my note regarding the {role_title} opening at {company}. Given my background in {top_skills}, I'd love to share how I can contribute right away.
+
+    Happy to send over anything else helpful—thanks for your time!
+
+    Best,
+    {sender_name}
+
+bounce_circuit_breaker:
+  enabled: true
+  max_bounce_rate: 0.03        # Pause outreach automatically if bounce rate > 3%
+  min_sample_size: 10          # Wait for at least 10 sent emails before computing ratio
+  bounce_sender_patterns:
+    - "mailer-daemon@"
+    - "postmaster@"
+    - "delivery status notification"
+    - "undelivered mail returned"
+    - "address not found"
+
+spam_guard:
+  plain_text_only: true
+  max_words: 120
+  require_personalized_hook: true
+  forbidden_words:
+    - "act now"
+    - "guaranteed"
+    - "100% free"
+    - "urgent opportunity"
+    - "click here"
+    - "limited time"
+    - "dear sir/madam"
+    - "buy now"
+    - "no obligation"
+    - "winner"
+
+initial_template: |
+  Hi {first_name},
+
+  I just applied for the {role_title} role at {company} and noticed your work on the team. {pitch_angle}
+
+  In particular, my experience with {top_skills} maps closely to what you're looking for. {portfolio_line}
+
+  Would you be open to a quick chat or pointing my profile to the hiring manager?
+
+  Thanks,
+  {sender_name}
+  {sender_linkedin}

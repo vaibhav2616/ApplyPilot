@@ -1,0 +1,82 @@
+# ==============================================================================
+# Pipeline Rules, Scoring Weights, Cooldowns & Compliance Guardrails
+# ==============================================================================
+
+matching:
+  min_fit_score: 75.0
+  max_yoe_allowed: 3.0
+  yoe_tolerance_years: 1.0
+  weights:
+    skill_overlap: 0.45
+    experience_alignment: 0.20
+    location_match: 0.15
+    project_relevance: 0.20
+
+companies:
+  company_cooldown_days: 90
+  max_hr_contacts_per_company: 1   # At most 1 active HR outreach thread per company
+  company_blacklist: []            # Merged automatically with config/blacklist.yaml
+
+application:
+  review_before_submit: true       # Fills forms & queues for 1-click dashboard approval
+  human_delay_min_ms: 450
+  human_delay_max_ms: 1400
+  max_applications_per_run: 10
+  save_screenshots: true
+
+hr_discovery:
+  enabled: true
+  min_fit_score_for_hr: 80.0
+  max_contacts_discovered_per_company: 3
+  linkedin_daily_profile_view_cap: 15
+  enable_web_search: true
+  enable_career_page_scrape: true
+  enable_linkedin_search: false    # Keep false unless explicitly running safe logged-in LinkedIn discovery
+  enable_pattern_inference: true
+  require_smtp_or_api_verification: false  # Set true when port 25 or Hunter/Apollo API is active
+  ignore_role_prefixes:
+    - "noreply"
+    - "no-reply"
+    - "donotreply"
+    - "do-not-reply"
+    - "support"
+    - "help"
+    - "info"
+    - "sales"
+    - "marketing"
+    - "billing"
+    - "abuse"
+    - "postmaster"
+
+human_intervention:
+  # Any matching blocker triggers immediate pause -> NEEDS_HUMAN queue + screenshot
+  login_url_patterns:
+    - "/login"
+    - "/signin"
+    - "/sign-in"
+    - "/auth/login"
+    - "accounts.google.com"
+  login_text_patterns:
+    - "sign in to continue"
+    - "log in to apply"
+    - "please sign in"
+    - "create an account to apply"
+  otp_text_patterns:
+    - "enter verification code"
+    - "one-time password"
+    - "enter the otp"
+    - "two-factor authentication"
+    - "2fa code"
+  captcha_text_patterns:
+    - "verify you are human"
+    - "checking your browser"
+    - "just a moment..."
+    - "complete the security check"
+    - "unusual traffic"
+  captcha_selector_patterns:
+    - "iframe[src*='recaptcha']"
+    - "iframe[src*='hcaptcha']"
+    - "iframe[src*='turnstile']"
+    - "#cf-challenge-running"
+    - ".cf-turnstile"
+    - "#arkose"
